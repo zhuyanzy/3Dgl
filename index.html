@@ -82,8 +82,9 @@
                 }
                 
                 const cdnList = [
-                    'https://cdn.jsdelivr.net/npm/three@0.152.0/build/three.min.js',
-                    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js'
+                    'https://unpkg.com/three@0.160.0/build/three.min.js',
+                    'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js',
+                    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js'
                 ];
                 
                 let loadIndex = 0;
@@ -114,20 +115,25 @@
 
         // 初始化
         async function init() {
+            document.getElementById('loading').textContent = '正在加载 Three.js 库...';
+            
             try {
                 await loadThreeJS();
             } catch (error) {
                 document.getElementById('loading').textContent = error.message;
                 document.getElementById('loading').style.color = '#ff4444';
+                console.error('Three.js 加载失败:', error);
                 return;
             }
+            
             if (typeof THREE === 'undefined') {
                 document.getElementById('loading').textContent = 'Three.js 加载失败，请刷新页面重试';
                 document.getElementById('loading').style.color = '#ff4444';
                 return;
             }
 
-            document.getElementById('loading').style.display = 'none';
+            document.getElementById('loading').textContent = '正在初始化场景...';
+            console.log('Three.js 版本:', THREE.REVISION);
 
             try {
                 const scene = new THREE.Scene();
@@ -359,6 +365,7 @@
                     renderer.render(scene, camera);
                 }
 
+                document.getElementById('loading').style.display = 'none';
                 animate();
                 console.log('初始化完成!');
             } catch (error) {
